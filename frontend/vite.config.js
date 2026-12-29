@@ -20,6 +20,7 @@ export default defineConfig({
       // and that URL is now a kill switch (see public/sw.js).
       filename: 'admin-sw.js',
       scope: '/admin/',
+      includeAssets: ['favicon.png'],
       manifest: {
         name: 'Pátyod Klíma Admin',
         short_name: 'PK Admin',
