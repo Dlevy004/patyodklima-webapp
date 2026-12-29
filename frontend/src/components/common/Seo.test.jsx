@@ -1,8 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 
 import Seo from './Seo';
+
+vi.mock('vite-react-ssg', async () => {
+    const { Helmet } = await import('react-helmet-async');
+    return { Head: Helmet };
+});
 
 const renderSeo = (props = {}) => render(
     <HelmetProvider>
