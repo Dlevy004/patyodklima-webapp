@@ -170,7 +170,7 @@ function VisualDesign() {
         <>
             <div className='visual-design-page'>
                 <form className='visuals-container' onSubmit={handleSubmit} noValidate>
-                <div className='vd-deprecation-banner' role='alert'>
+                <div className='vd-deprecation-banner' role='status'>
 
                     <CircleAlert size={22} aria-hidden='true' />
                         <div>
