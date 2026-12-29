@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 import PropTypes from 'prop-types';
 
@@ -8,13 +8,7 @@ import InputField from '@/components/admin/common/InputField';
 
 
 function EditReferenceModal({ onClose, onSave, referenceData }) {
-    const [description, setDescription] = useState('');
-
-    useEffect(() => {
-        if (referenceData) {
-            setDescription(referenceData.description || '');
-        }
-    }, [referenceData]);
+    const [description, setDescription] = useState(() => referenceData?.description || '');
 
     const handleSubmit = (e) => {
         e.preventDefault();
