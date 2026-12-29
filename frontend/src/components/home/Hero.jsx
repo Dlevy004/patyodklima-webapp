@@ -4,6 +4,7 @@ import './Hero.css'
 
 import Milestone from './Milestone';
 import { fadeInContainer, fadeInUp } from '@/animations/variants';
+import { HERO_DEFAULT_SRC, HERO_SRC_SET } from '@/config/heroImage';
 
 const milestones = [
     { toNumber: 5, title: 'Google értékelés', decimals: 1, suffix: '' },
@@ -22,7 +23,15 @@ function Hero() {
                 className="hero-bg-container"
                 aria-hidden='true'
             >
-                <img className="hero-image" src="/images/heroImg.avif" alt="Klíma szerelés és karbantartás" fetchPriority='high' decoding="async"/>
+                <img
+                    className="hero-image"
+                    src={HERO_DEFAULT_SRC}
+                    srcSet={HERO_SRC_SET}
+                    sizes="100vw"
+                    alt="Klíma szerelés és karbantartás"
+                    fetchPriority='high'
+                    decoding="async"
+                />
                 <div className="hero-overlay"></div>
             </div>
             <m.div
