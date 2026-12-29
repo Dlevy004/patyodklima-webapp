@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const emptyFormData = {
     fullName: '', currentPassword: '',
@@ -7,22 +7,13 @@ const emptyFormData = {
 
 
 function useUserForm(userData) {
-    const [formData, setFormData] = useState(emptyFormData);
+    const [formData, setFormData] = useState(() => userData ? {
+        fullName: userData.fullName || '',
+        currentPassword: '',
+        newPassword: '',
+        newPasswordConfirm: ''
+    } : emptyFormData);
     const [formErrors, setFormErrors] = useState({});
-
-    useEffect(() => {
-        if (userData) {
-            setFormData({
-                fullName: userData.fullName || '',
-                currentPassword: '',
-                newPassword: '',
-                newPasswordConfirm: ''
-            });
-        } else {
-            setFormData(emptyFormData);
-        }
-        setFormErrors({});
-    }, [userData]);
 
     const handleInputChange = (field, event) => {
         setFormData(prev => ({ ...prev, [field]: event.target.value }));

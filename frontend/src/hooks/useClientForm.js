@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 
 const ClientType = {
@@ -12,28 +12,19 @@ const emptyFormData = {
 }
 
 function useClientForm(clientData) {
-    const [clientType, setClientType] = useState(ClientType.INDIVIDUAL);
-    const [formData, setFormData] = useState(emptyFormData);
+    const [clientType, setClientType] = useState(
+        () => clientData?.type || ClientType.INDIVIDUAL
+    );
+    const [formData, setFormData] = useState(() => clientData ? {
+        full_name: clientData.full_name || '',
+        phone: clientData.phone || '',
+        zip_code: clientData.zip_code || '',
+        city: clientData.city || '',
+        street_address: clientData.street_address || '',
+        email: clientData.email || '',
+        notes: clientData.notes || ''
+    } : emptyFormData);
     const [formErrors, setFormErrors] = useState({});
-
-    useEffect(() => {
-        if (clientData) {
-            setClientType(clientData.type || ClientType.INDIVIDUAL);
-            setFormData({
-                full_name: clientData.full_name || '',
-                phone: clientData.phone || '',
-                zip_code: clientData.zip_code || '',
-                city: clientData.city || '',
-                street_address: clientData.street_address || '',
-                email: clientData.email || '',
-                notes: clientData.notes || ''
-            });
-        } else {
-            setClientType(ClientType.INDIVIDUAL);
-            setFormData(emptyFormData);
-        }
-        setFormErrors({});
-    }, [clientData]);
 
     const handleInputChange = (field, event) => {
         setFormData(prev => ({ ...prev, [field]: event.target.value }));
