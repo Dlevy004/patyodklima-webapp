@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { imagetools } from 'vite-imagetools'
 import { VitePWA } from 'vite-plugin-pwa'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { PRERENDERED_ROUTES } from './src/config/prerenderedRoutes.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -12,12 +13,13 @@ const __dirname = path.dirname(__filename)
 export default defineConfig({
   plugins: [
     react(),
-    imagetools(),
     VitePWA({
       registerType: 'autoUpdate',
-      cleanupOutdatedCaches: true,
       injectRegister: false,
-      includeAssets: ['favicon.png'],
+      // The admin worker has its own file name. The old public worker lived at /sw.js,
+      // and that URL is now a kill switch (see public/sw.js).
+      filename: 'admin-sw.js',
+      scope: '/admin/',
       manifest: {
         name: 'Pátyod Klíma Admin',
         short_name: 'PK Admin',
@@ -42,16 +44,18 @@ export default defineConfig({
         ]
       },
       workbox: {
-        navigateFallbackDenylist: [/.*\.pdf(?:$|\?)/i]
+        cleanupOutdatedCaches: true,
+        // Precache only the hashed JS and CSS files. HTML must never be precached:
+        // prerendered HTML points to build-specific files and gets stale after every deploy.
+        globPatterns: ['assets/**/*.{js,css}'],
+        navigateFallback: null
       }
     })
   ],
   ssgOptions: {
     script: 'async',
     formatting: 'minify',
-    includedRoutes(paths, routes) {
-      return ['/', '/privacypolicy'];
-    },
+    includedRoutes: () => PRERENDERED_ROUTES,
   },
   build: {
     emptyOutDir: true
