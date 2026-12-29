@@ -9,7 +9,7 @@ All file uploads and deletions are handled server-side through `supabaseService`
 | Bucket Name | Related DB Table & Column | Max File Size | Allowed Formats | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **`Avatars`** | `users.profile_pic_url` | 5 MB | Image files | Stores admin user profile pictures uploaded via `PUT /api/auth/profile`. |
-| **`Marketing`** | `generated_marketings.generated_image_url`<br>`ad_templates.background_image_url`<br>`ac_units.transparent_image_url` | 10 MB | `image/*` | Stores generated promotional creatives (`POST /api/marketings/generate`) as well as template backgrounds and transparent AC unit assets. |
+| **`Marketing`** | `generated_marketings.generated_image_url`<br>`marketing_templates.background_image_url`<br>`ac_units.transparent_image_url` | 10 MB | `image/*` | Stores generated promotional creatives (`POST /api/marketings/generate`) as well as template backgrounds and transparent AC unit assets. |
 | **`VisualDesign`** | `ai_visual_designs.original_image_url`<br>`ai_visual_designs.generated_image_url` | 10 MB / file | Image files | Stores uploaded customer room/exterior photos (`image`) and AI-generated AC placement previews. |
 | **Default Bucket** *(References)* | `reference_image.image_url` | 10 MB | JPEG, PNG, WebP, AVIF | Stores installation reference photos displayed in the public portfolio gallery (`POST /api/references`). |
 

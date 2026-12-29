@@ -92,7 +92,7 @@ CREATE TABLE "ac_units" (
   "created_at" timestamp DEFAULT (now())
 );
 
-CREATE TABLE "ad_templates" (
+CREATE TABLE "marketing_templates" (
   "id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   "category" ad_template_type NOT NULL,
   "name" varchar NOT NULL,
@@ -139,7 +139,7 @@ ALTER TABLE "ac_units" ADD FOREIGN KEY ("job_id") REFERENCES "jobs" ("id") DEFER
 
 ALTER TABLE "generated_marketings" ADD FOREIGN KEY ("user_id") REFERENCES "users" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 
-ALTER TABLE "generated_marketings" ADD FOREIGN KEY ("template_id") REFERENCES "ad_templates" ("id") DEFERRABLE INITIALLY IMMEDIATE;
+ALTER TABLE "generated_marketings" ADD FOREIGN KEY ("template_id") REFERENCES "marketing_templates" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE "reference_image" ADD FOREIGN KEY ("job_id") REFERENCES "jobs" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 
