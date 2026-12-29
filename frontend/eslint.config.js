@@ -22,7 +22,13 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', {
+        argsIgnorePattern: '^[A-Z_]|^_',
+        varsIgnorePattern: '^[A-Z_]|^m$|^_',
+      }],
+      'react-refresh/only-export-components': ['error', {
+        allowExportNames: ['TitleContext', 'useAuth'],
+      }],
     },
   },
 ])
