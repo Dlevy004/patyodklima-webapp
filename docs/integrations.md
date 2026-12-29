@@ -29,9 +29,6 @@ This document outlines the external third-party services integrated into the app
 
 ## 3. Google Analytics 4 (GA4)
 
-- **Purpose:** Tracks visitor traffic, page views, and user interactions across the public-facing website.
-- **How It Works:**
-  - Loaded on the React frontend using the hardcoded GA4 Measurement ID (`G-8ME9DQ3SZK`) in `frontend/index.html` and `frontend/src/components/common/CookiePanel.jsx`.
-  - Analytics initialization respects the user's cookie consent choices configured in `CookiePanel`.
-- **Configuration:**
-  - No environment variable is currently read for GA4; changing the analytics property requires updating the hardcoded Measurement ID (`G-8ME9DQ3SZK`) in both frontend files.
+- Google Analytics is loaded by `frontend/src/utils/cookieConsent.js`, only after the visitor accepted the cookies.
+- The visitor decision is saved in the `cookie_consent` cookie for 30 days. Accepted visitors load Analytics on every visit.
+- The measurement ID is defined in that file (`GA_MEASUREMENT_ID`).
