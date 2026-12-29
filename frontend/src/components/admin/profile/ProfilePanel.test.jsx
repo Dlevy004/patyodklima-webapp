@@ -7,7 +7,6 @@ import ProfilePanel from './ProfilePanel';
 import { useAuth } from '../../../context/AuthContext';
 import useModal from '../../../hooks/useModal';
 import useSaveData from '../../../hooks/useSaveData';
-import { setToken } from '../../../utils/authStorage';
 
 vi.mock('../../../context/AuthContext');
 vi.mock('../../../hooks/useModal');
