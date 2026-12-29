@@ -96,6 +96,7 @@ function PrivacyContent() {
                                 title={section.title}
                                 desc={section.desc}
                                 items={section.items}
+                                variants={itemVariants}
                             />
                         ))
                     }
