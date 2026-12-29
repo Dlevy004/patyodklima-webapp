@@ -12,15 +12,17 @@ const dashboardRoutes = require('./dashboardRoutes');
 
 const router = express.Router();
 
+// Public routes (login, and the public references). These files protect their own private routes.
 router.use(authRoutes);
 router.use(referenceRoutes);
-router.use(marketingRoutes);
-router.use(dashboardRoutes);
 
+// Everything below this line needs a valid token.
 router.use(authenticate);
 router.use(clientRoutes);
 router.use(jobRoutes);
 router.use(companyRoutes);
 router.use(visualDesignRoutes);
+router.use(marketingRoutes);
+router.use(dashboardRoutes);
 
 module.exports = router;
