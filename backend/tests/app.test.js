@@ -87,7 +87,7 @@ describe('app.js (Express app)', () => {
         const res = await request(app).get('/api/boom');
 
         expect(res.status).toBe(500);
-        expect(res.body).toEqual("Internal server error");
+        expect(res.body).toEqual({ message: 'Internal server error' });
         expect(consoleSpy).toHaveBeenCalled();
 
         consoleSpy.mockRestore();
@@ -99,7 +99,7 @@ describe('app.js (Express app)', () => {
         const res = await request(app).get('/api/client-error');
 
         expect(res.status).toBe(400);
-        expect(res.body).toEqual('Invalid input parameters');
+        expect(res.body).toEqual({ message: 'Invalid input parameters' });
 
         consoleSpy.mockRestore();
     });
@@ -110,7 +110,7 @@ describe('app.js (Express app)', () => {
         const res = await request(app).get('/api/empty-client-error');
 
         expect(res.status).toBe(403);
-        expect(res.body).toEqual('Bad request');
+        expect(res.body).toEqual({ message: 'Bad request' });
 
         consoleSpy.mockRestore();
     });

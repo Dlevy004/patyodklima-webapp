@@ -50,7 +50,7 @@ app.use((err, req, res, next) => {
     const message = status >= 500
         ? 'Internal server error'
         : (err.message || 'Bad request');
-    res.status(status).json(message);
+    res.status(status).json({ message });
 });
 
 module.exports = app;
