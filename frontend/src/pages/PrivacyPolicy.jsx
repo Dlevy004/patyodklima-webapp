@@ -18,10 +18,10 @@ function PrivacyPolicy() {
             <Navbar />
             <main>
                 <PrivacyContent />
-                <Footer />
-                <ScrollUp />
-                <CookiePanel />
             </main>
+            <Footer />
+            <ScrollUp />
+            <CookiePanel />
         </>
     )
 }
