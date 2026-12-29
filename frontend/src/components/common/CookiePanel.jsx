@@ -18,6 +18,8 @@ function CookiePanel() {
         const consent = readConsent();
 
         if (consent === null) {
+            // Keep server and initial client markup identical until hydration completes.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setIsVisible(true);
         } else if (consent === 'accepted') {
             loadAnalytics();
