@@ -1,8 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import AdPreview from './MarketingPreview';
-
-vi.mock('./AdPreview.css', () => ({}));
+import MarketingPreview from './MarketingPreview';
 
 vi.mock('@/components/admin/common/ActionBtn', () => ({
     default: ({ type, onClick }) => <button onClick={onClick}>{type}</button>,
@@ -25,18 +23,18 @@ const defaultProps = {
     isSaving: false,
 };
 
-describe('AdPreview', () => {
+describe('MarketingPreview', () => {
     beforeEach(() => vi.clearAllMocks());
 
     it('renders the empty state without a template', () => {
-        render(<AdPreview {...defaultProps} template={null} />);
+        render(<MarketingPreview {...defaultProps} template={null} />);
 
         expect(screen.getByText('Kérlek válassz egy sablont!')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'undo' })).not.toBeInTheDocument();
     });
 
     it('renders the marketing preview with all elements', () => {
-        render(<AdPreview {...defaultProps} />);
+        render(<MarketingPreview {...defaultProps} />);
 
         expect(screen.getByAltText('Pátyod Klíma logó')).toBeInTheDocument();
         expect(screen.getByAltText('Telefonszám: 06 30 629 0793')).toBeInTheDocument();
@@ -49,13 +47,13 @@ describe('AdPreview', () => {
     });
 
     it('renders the default AC unit alt text when model name is missing', () => {
-        render(<AdPreview {...defaultProps} acUnit={{ transparent_image_url: 'unit.png', model_name: '' }} />);
+        render(<MarketingPreview {...defaultProps} acUnit={{ transparent_image_url: 'unit.png', model_name: '' }} />);
 
         expect(screen.getByAltText('Klíma készülék')).toBeInTheDocument();
     });
 
     it('does not render optional elements when they are disabled or missing', () => {
-        render(<AdPreview {...defaultProps} showLogo={false} showPhone={false} acUnit={null} headline='' acUnitName='' details='' price='' />);
+        render(<MarketingPreview {...defaultProps} showLogo={false} showPhone={false} acUnit={null} headline='' acUnitName='' details='' price='' />);
 
         expect(screen.queryByAltText('Pátyod Klíma logó')).not.toBeInTheDocument();
         expect(screen.queryByAltText('Telefonszám')).not.toBeInTheDocument();
@@ -66,19 +64,19 @@ describe('AdPreview', () => {
     });
 
     it('does not render logo when logo url is missing', () => {
-        render(<AdPreview {...defaultProps} logoUrl='' />);
+        render(<MarketingPreview {...defaultProps} logoUrl='' />);
 
         expect(screen.queryByAltText('Pátyod Klíma logó')).not.toBeInTheDocument();
     });
 
     it('does not render phone image when phone url is missing', () => {
-        render(<AdPreview {...defaultProps} phoneImageUrl='' />);
+        render(<MarketingPreview {...defaultProps} phoneImageUrl='' />);
 
         expect(screen.queryByAltText('Telefonszám')).not.toBeInTheDocument();
     });
 
     it('renders detail lines as list items', () => {
-        render(<AdPreview {...defaultProps} details={'- Wi-Fi\n• A+++\n* Csendes működés'} />);
+        render(<MarketingPreview {...defaultProps} details={'- Wi-Fi\n• A+++\n* Csendes működés'} />);
 
         expect(screen.getByText('Wi-Fi')).toBeInTheDocument();
         expect(screen.getByText('A+++')).toBeInTheDocument();
@@ -86,7 +84,7 @@ describe('AdPreview', () => {
     });
 
     it('renders the correct layer styles', () => {
-        render(<AdPreview {...defaultProps} />);
+        render(<MarketingPreview {...defaultProps} />);
 
         expect(screen.getByAltText('Pátyod Klíma logó')).toHaveStyle({
             left: '18%',
@@ -115,7 +113,7 @@ describe('AdPreview', () => {
     });
 
     it('calls the action callbacks', () => {
-        render(<AdPreview {...defaultProps} />);
+        render(<MarketingPreview {...defaultProps} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'undo' }));
         fireEvent.click(screen.getByRole('button', { name: 'download' }));
@@ -127,7 +125,7 @@ describe('AdPreview', () => {
     });
 
     it('renders the loading overlay while saving', () => {
-        const { container } = render(<AdPreview {...defaultProps} isSaving />);
+        const { container } = render(<MarketingPreview {...defaultProps} isSaving />);
 
         expect(container.querySelector('.marketing-preview-loading')).toBeInTheDocument();
     });

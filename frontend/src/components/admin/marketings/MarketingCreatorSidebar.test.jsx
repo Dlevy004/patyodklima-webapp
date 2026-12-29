@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import AdCreatorSidebar from './MarketingCreatorSidebar';
+import MarketingCreatorSidebar from './MarketingCreatorSidebar';
 
 const { mockToastError } = vi.hoisted(() => ({
     mockToastError: vi.fn(),
@@ -13,8 +13,6 @@ vi.mock('react-hot-toast', () => ({
 vi.mock('lucide-react', () => ({
     ChevronUp: () => <span data-testid='chevron' />,
 }));
-
-vi.mock('./AdCreatorSidebar.css', () => ({}));
 
 vi.mock('@/components/admin/common/InputField', () => ({
     default: ({ label, value, onChange, error, placeholder, type }) => {
@@ -81,9 +79,9 @@ beforeEach(() => {
     });
 });
 
-describe('AdCreatorSidebar', () => {
+describe('MarketingCreatorSidebar', () => {
     it('renders the templates step', () => {
-        render(<AdCreatorSidebar {...defaultProps} />);
+        render(<MarketingCreatorSidebar {...defaultProps} />);
 
         expect(screen.getByText('Nyári ajánlatok')).toBeInTheDocument();
         expect(screen.getByText('unknown')).toBeInTheDocument();
@@ -92,13 +90,13 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('uses the selected class for the selected template', () => {
-        render(<AdCreatorSidebar {...defaultProps} selectedTemplateId='1' />);
+        render(<MarketingCreatorSidebar {...defaultProps} selectedTemplateId='1' />);
 
         expect(screen.getByRole('button', { name: 'Summer template' })).toHaveClass('is-selected');
     });
 
     it('calls onSelectTemplate when a template is clicked', () => {
-        render(<AdCreatorSidebar {...defaultProps} />);
+        render(<MarketingCreatorSidebar {...defaultProps} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Summer template' }));
 
@@ -106,13 +104,13 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('renders the empty template message', () => {
-        render(<AdCreatorSidebar {...defaultProps} templates={[]} />);
+        render(<MarketingCreatorSidebar {...defaultProps} templates={[]} />);
 
         expect(screen.getByText('Még nincsenek feltöltött sablonok.')).toBeInTheDocument();
     });
 
     it('shows an error when continuing without a template', () => {
-        render(<AdCreatorSidebar {...defaultProps} />);
+        render(<MarketingCreatorSidebar {...defaultProps} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Tovább' }));
 
@@ -121,7 +119,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('moves to devices when a template is selected', () => {
-        render(<AdCreatorSidebar {...defaultProps} selectedTemplateId='1' />);
+        render(<MarketingCreatorSidebar {...defaultProps} selectedTemplateId='1' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Tovább' }));
 
@@ -129,7 +127,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('renders the devices step', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' />);
 
         expect(screen.getByText('Daikin')).toBeInTheDocument();
         expect(screen.getByText('Gree')).toBeInTheDocument();
@@ -139,13 +137,13 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('uses the selected class for the selected device', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId='1' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId='1' />);
 
         expect(screen.getByRole('button', { name: 'Sensira' })).toHaveClass('is-selected');
     });
 
     it('calls onSelectAcUnit when a device is clicked', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Sensira' }));
 
@@ -153,19 +151,19 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('renders the device placeholder when image is missing', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' />);
 
         expect(screen.getByText('Amber')).toBeInTheDocument();
     });
 
     it('renders the empty device message', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' acUnits={[]} />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' acUnits={[]} />);
 
         expect(screen.getByText('Még nincsenek feltöltött készülékek.')).toBeInTheDocument();
     });
 
     it('shows an error when continuing without a device', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' selectedTemplateId='1' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' selectedTemplateId='1' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Tovább' }));
 
@@ -173,7 +171,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('moves to text when a device is selected', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId='1' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId='1' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Tovább' }));
 
@@ -181,7 +179,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('goes back from devices to templates', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Vissza' }));
 
@@ -189,7 +187,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('renders the text form', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' />);
 
         expect(screen.getByLabelText('Főcím')).toHaveValue('Nyári ajánlat');
         expect(screen.getByLabelText('Készülék típusa')).toHaveValue('Daikin Sensira');
@@ -199,7 +197,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('calls onFormChange when text fields change', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' />);
 
         fireEvent.change(screen.getByLabelText('Főcím'), { target: { value: 'Új cím' } });
         fireEvent.change(screen.getByLabelText('Készülék típusa'), { target: { value: 'Gree Amber' } });
@@ -213,7 +211,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('calls onFormChange when sliders are changed', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' />);
 
         const yesButtons = screen.getAllByRole('button', { name: 'Igen' });
         const noButtons = screen.getAllByRole('button', { name: 'Nem' });
@@ -230,7 +228,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('displays form errors', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' formErrors={{
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' formErrors={{
             headline: 'Required',
             acUnitName: 'Required',
             details: 'Required',
@@ -241,7 +239,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('goes back from text to devices', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Vissza' }));
 
@@ -249,7 +247,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('goes back from devices to templates', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Vissza' }));
 
@@ -257,7 +255,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('calls onFinish from the text step', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Kész' }));
 
@@ -265,7 +263,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('disables the finish button while saving', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' isSaving />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' isSaving />);
 
         const button = screen.getByRole('button', { name: 'Mentés…' });
 
@@ -273,7 +271,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('collapses and expands the sidebar', () => {
-        render(<AdCreatorSidebar {...defaultProps} />);
+        render(<MarketingCreatorSidebar {...defaultProps} />);
 
         const toggle = screen.getByRole('button', { name: 'Panel összecsukása' });
 
@@ -287,7 +285,7 @@ describe('AdCreatorSidebar', () => {
     it('starts collapsed on mobile', () => {
         window.matchMedia = vi.fn().mockReturnValue({ matches: true });
 
-        render(<AdCreatorSidebar {...defaultProps} />);
+        render(<MarketingCreatorSidebar {...defaultProps} />);
 
         expect(screen.getByRole('button', { name: 'Panel kinyitása' })).toBeInTheDocument();
         expect(localStorage.getItem('isMarketingSidebarCollapsed')).toBe('true');
@@ -296,13 +294,13 @@ describe('AdCreatorSidebar', () => {
     it('restores collapsed state from localStorage', () => {
         localStorage.setItem('isMarketingSidebarCollapsed', 'true');
 
-        render(<AdCreatorSidebar {...defaultProps} />);
+        render(<MarketingCreatorSidebar {...defaultProps} />);
 
         expect(screen.getByRole('button', { name: 'Panel kinyitása' })).toBeInTheDocument();
     });
 
     it('stores the collapsed state in localStorage', () => {
-        render(<AdCreatorSidebar {...defaultProps} />);
+        render(<MarketingCreatorSidebar {...defaultProps} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Panel összecsukása' }));
 
@@ -310,7 +308,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('moves to text when continuing from devices', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId='1' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId='1' />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Tovább' }));
 
@@ -318,7 +316,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('does not move to text without a selected device', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId={null} />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' selectedAcUnitId={null} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Tovább' }));
 
@@ -326,7 +324,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('uses the brand when device model name is missing', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' acUnits={[
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' acUnits={[
             { id: '1', brand: 'Daikin', model_name: '', transparent_image_url: 'unit.png' },
         ]} />);
 
@@ -334,7 +332,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('uses the brand when model name and image are missing', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='devices' acUnits={[
+        render(<MarketingCreatorSidebar {...defaultProps} step='devices' acUnits={[
             { id: '1', brand: 'Daikin', model_name: '', transparent_image_url: '' },
         ]} />);
 
@@ -342,7 +340,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('renders sliders correctly when logo and phone are disabled', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' formData={{
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' formData={{
             ...defaultProps.formData,
             showLogo: false,
             showPhone: false,
@@ -353,7 +351,7 @@ describe('AdCreatorSidebar', () => {
     });
 
     it('calls onFormChange when sliders are changed', () => {
-        render(<AdCreatorSidebar {...defaultProps} step='text' />);
+        render(<MarketingCreatorSidebar {...defaultProps} step='text' />);
 
         const yesButtons = screen.getAllByRole('button', { name: 'Igen' });
         const noButtons = screen.getAllByRole('button', { name: 'Nem' });

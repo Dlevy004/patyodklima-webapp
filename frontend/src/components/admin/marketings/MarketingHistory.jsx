@@ -5,7 +5,7 @@ import useFileDownload from '@/hooks/useFileDownload';
 const MARKETING_API_URL = `${import.meta.env.VITE_API_URL}/api/marketings`;
 
 
-function AdHistory({ refreshKey }) {
+function MarketingHistory({ refreshKey }) {
     const { downloadFile } = useFileDownload();
 
     const handleDownload = (marketingId, title) => {
@@ -28,4 +28,4 @@ function AdHistory({ refreshKey }) {
     );
 }
 
-export default AdHistory;
+export default MarketingHistory;

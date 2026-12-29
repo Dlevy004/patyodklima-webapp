@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import AdHistory from './MarketingHistory';
+import MarketingHistory from './MarketingHistory';
 
 const { mockDownloadFile, mockAdRef } = vi.hoisted(() => ({
     mockDownloadFile: vi.fn(),
@@ -33,14 +33,14 @@ vi.mock('./GeneratedMarketingCard', () => ({
     ),
 }));
 
-describe('AdHistory', () => {
+describe('MarketingHistory', () => {
     beforeEach(() => {
         mockDownloadFile.mockClear();
         mockAdRef.current = { id: '1', headline: 'Nyári akció' };
     });
 
     it('renders HistoryList with the correct props', () => {
-        render(<AdHistory refreshKey={1} />);
+        render(<MarketingHistory refreshKey={1} />);
 
         expect(screen.getByTestId('title')).toHaveTextContent('Előzmények');
         expect(screen.getByTestId('api-url')).toHaveTextContent('/api/marketings');
@@ -50,7 +50,7 @@ describe('AdHistory', () => {
     });
 
     it('downloads an marketing with the correct URL and filename', () => {
-        render(<AdHistory refreshKey={1} />);
+        render(<MarketingHistory refreshKey={1} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'download' }));
 
@@ -59,7 +59,7 @@ describe('AdHistory', () => {
 
     it('falls back to a generated filename when the marketing has no headline', () => {
         mockAdRef.current = { id: '42', headline: undefined };
-        render(<AdHistory refreshKey={1} />);
+        render(<MarketingHistory refreshKey={1} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'download' }));
 
@@ -71,7 +71,7 @@ describe('AdHistory', () => {
 
     it('falls back to a generated filename when the headline is only whitespace', () => {
         mockAdRef.current = { id: '43', headline: '   ' };
-        render(<AdHistory refreshKey={1} />);
+        render(<MarketingHistory refreshKey={1} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'download' }));
 
