@@ -82,9 +82,9 @@ My primary goal with this was to reinforce my fundamental knowledge of web devel
 - **Git & Github** for source control and PR handling
 - **CodeRabbit** for PR reviews
 - **Google Analytics** for tracks and reports website's traffic
+- **Resend** for sending transactional emails
 - **Render** for deploying the backend and frontend
 - **UptimeRobot** for monitoring the availability, performance, and status of the website
-- **Cloudflare AI** for the image inpainting to generate realistic indoor and outdoor HVAC unit placement on photos
 
 ---
 
@@ -147,6 +147,9 @@ My primary goal with this was to reinforce my fundamental knowledge of web devel
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile CAPTCHA server-side secret key | **Yes** | **Yes** | dev, prod |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account identifier | **Yes** | **Yes** | dev, prod |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API token for Visual Design integration | **Yes** | **Yes** | dev, prod |
+| `RESEND_API_KEY` | Resend API key for email sending | **Yes** | **Yes** | dev, prod |
+| `MAIL_FROM` | Sender email address for emails sent via Resend | **Yes** | No | dev, prod |
+| `FRONTEND_URL` | Allowed CORS origin for the frontend application | **Yes** | No | prod |
 
 ### Frontend
 
