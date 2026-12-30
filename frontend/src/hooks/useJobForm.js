@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export const JobType = {
     SURVEY: 'survey',
@@ -14,26 +14,17 @@ const emptyFormData = {
 
 
 function useJobForm(jobData) {
-    const [formData, setFormData] = useState(emptyFormData);
+    const [formData, setFormData] = useState(() => jobData ? {
+        client_id: jobData.client_id || '',
+        category: jobData.category || '',
+        job_date: jobData.job_date ? jobData.job_date.split('T')[0] : '',
+        internal_notes: jobData.internal_notes || '',
+        general_notes: jobData.general_notes || '',
+        labor_fee: jobData.labor_fee || '',
+        total_amount: jobData.total_amount || '',
+        ac_unit: jobData.ac_unit || ''
+    } : emptyFormData);
     const [formErrors, setFormErrors] = useState({});
-
-    useEffect(() => {
-        if (jobData) {
-            setFormData({
-                client_id: jobData.client_id || '',
-                category: jobData.category || '',
-                job_date: jobData.job_date ? jobData.job_date.split('T')[0] : '',
-                internal_notes: jobData.internal_notes || '',
-                general_notes: jobData.general_notes || '',
-                labor_fee: jobData.labor_fee || '',
-                total_amount: jobData.total_amount || '',
-                ac_unit: jobData.ac_unit || ''
-            });
-        } else {
-            setFormData(emptyFormData);
-        }
-        setFormErrors({});
-    }, [jobData]);
 
     const handleInputChange = (field, event) => {
         setFormData(prev => ({ ...prev, [field]: event.target.value }));

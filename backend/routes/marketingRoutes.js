@@ -2,7 +2,6 @@ const express = require('express');
 const multer = require('multer');
 
 const marketingController = require('../controllers/marketingController');
-const { authenticate } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 const upload = multer({
@@ -39,11 +38,11 @@ const handleUpload = (req, res, next) => {
     });
 };
 
-router.get('/marketing-templates', authenticate, marketingController.getTemplates);
-router.get('/marketing-ac-units', authenticate, marketingController.getMarketingAcUnits);
-router.get('/marketings', authenticate, marketingController.getAllMarketings);
-router.get('/marketings/:id/download', authenticate, marketingController.downloadMarketing);
-router.post('/marketings/generate', authenticate, handleUpload, marketingController.generateMarketing);
-router.delete('/marketings/:id', authenticate, marketingController.deleteMarketing);
+router.get('/marketing-templates', marketingController.getTemplates);
+router.get('/marketing-ac-units', marketingController.getMarketingAcUnits);
+router.get('/marketings', marketingController.getAllMarketings);
+router.get('/marketings/:id/download', marketingController.downloadMarketing);
+router.post('/marketings/generate', handleUpload, marketingController.generateMarketing);
+router.delete('/marketings/:id', marketingController.deleteMarketing);
 
 module.exports = router;

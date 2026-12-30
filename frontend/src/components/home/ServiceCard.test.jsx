@@ -5,7 +5,7 @@ import ServiceCard from './ServiceCard'
 
 
 vi.mock('motion/react', () => {
-    const MotionLi = ({ children, variants, ...props }) => (
+    const MotionLi = ({ children, variants: _variants, ...props }) => (
         <li {...props}>{children}</li>
     )
 

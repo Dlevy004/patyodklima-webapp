@@ -401,7 +401,7 @@ describe('MaskCanvas', () => {
         expect(ref.current.hasSelection()).toBe(true);
 
         const ctx = canvas.getContext('2d');
-        const [x, y, w, h] = ctx.fillRect.mock.calls.at(-1);
+        const [, , w, h] = ctx.fillRect.mock.calls.at(-1);
 
         expect(w).toBe(100);
         expect(h).toBe(75);

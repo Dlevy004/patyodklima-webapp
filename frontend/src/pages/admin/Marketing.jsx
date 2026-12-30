@@ -19,6 +19,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 const TEMPLATES_URL = `${API_URL}/api/marketing-templates`;
 const MARKETING_AC_UNITS_URL = `${API_URL}/api/marketing-ac-units`;
 const MARKETINGS_URL = `${API_URL}/api/marketings`;
+const EMPTY_LIST = [];
 
 function Marketing() {
     usePageTitle('Hirdetések');
@@ -26,8 +27,8 @@ function Marketing() {
     const { data: templatesData } = useFetch(TEMPLATES_URL);
     const { data: acUnitsData } = useFetch(MARKETING_AC_UNITS_URL);
 
-    const templates = templatesData ?? [];
-    const acUnits = acUnitsData ?? [];
+    const templates = templatesData ?? EMPTY_LIST;
+    const acUnits = acUnitsData ?? EMPTY_LIST;
 
     const {
         formData, formErrors,

@@ -27,7 +27,7 @@ function getInitialCollapsedState() {
 }
 
 
-function AdCreatorSidebar({
+function MarketingCreatorSidebar({
     step,
     onStepChange,
     templates,
@@ -268,7 +268,7 @@ function AdCreatorSidebar({
     );
 }
 
-AdCreatorSidebar.propTypes = {
+MarketingCreatorSidebar.propTypes = {
     step: PropTypes.oneOf(['templates', 'devices', 'text']).isRequired,
     onStepChange: PropTypes.func.isRequired,
     templates: PropTypes.array.isRequired,
@@ -291,4 +291,4 @@ AdCreatorSidebar.propTypes = {
     isSaving: PropTypes.bool,
 };
 
-export default AdCreatorSidebar;
+export default MarketingCreatorSidebar;

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const emptyFormData = {
     name: '',
@@ -12,25 +12,16 @@ const emptyFormData = {
 
 
 function useCompanyForm(companyData) {
-    const [formData, setFormData] = useState(emptyFormData);
+    const [formData, setFormData] = useState(() => companyData ? {
+        name: companyData.name || '',
+        headquarters: companyData.headquarters || '',
+        registrationNumber: companyData.registrationNumber || '',
+        taxNumber: companyData.taxNumber || '',
+        fGasNumber: companyData.fGasNumber || '',
+        phoneNumber: companyData.phoneNumber || '',
+        email: companyData.email || ''
+    } : emptyFormData);
     const [formErrors, setFormErrors] = useState({});
-
-    useEffect(() => {
-        if (companyData) {
-            setFormData({
-                name: companyData.name || '',
-                headquarters: companyData.headquarters || '',
-                registrationNumber: companyData.registrationNumber || '',
-                taxNumber: companyData.taxNumber || '',
-                fGasNumber: companyData.fGasNumber || '',
-                phoneNumber: companyData.phoneNumber || '',
-                email: companyData.email || ''
-            });
-        } else {
-            setFormData(emptyFormData);
-        }
-        setFormErrors({});
-    }, [companyData]);
 
     const handleInputChange = (field, event) => {
         setFormData(prev => ({ ...prev, [field]: event.target.value }));

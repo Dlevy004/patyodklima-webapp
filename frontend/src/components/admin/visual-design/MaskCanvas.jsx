@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useId } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 
 import PropTypes from 'prop-types';
 
@@ -15,8 +15,6 @@ const MaskCanvas = forwardRef(({ imageUrl, isDrawingMode }, ref) => {
     const rectRef = useRef(null);
     const startPointRef = useRef(null);
     const isDrawingRef = useRef(false);
-    const instructionsId = useId();
-
     const ensureSelection = () => {
         const canvas = canvasRef.current;
         if (!canvas || rectRef.current) return;

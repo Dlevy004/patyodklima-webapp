@@ -3,34 +3,39 @@ import { Cookie } from 'lucide-react'
 import { Link } from 'react-router-dom';
 import './CookiePanel.css'
 
+import { readConsent, saveConsent, loadAnalytics } from '@/utils/cookieConsent';
+
+/**
+ * Cookie banner. Shows itself only when the visitor has not decided yet.
+ * Loads Google Analytics for every visitor who accepted the cookies.
+ *
+ * @returns {JSX.Element} The cookie dialog.
+ */
 function CookiePanel() {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        const hasConsent = document.cookie.split(';').some(cookie => cookie.trim().startsWith('cookie_consent'));
-        if (!hasConsent) {
+        const consent = readConsent();
+
+        if (consent === null) {
+            // Keep server and initial client markup identical until hydration completes.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setIsVisible(true);
+        } else if (consent === 'accepted') {
+            loadAnalytics();
         }
     }, []);
 
+    /** Saves the decision, hides the banner and starts Google Analytics. */
     const handleAccept = () => {
-        document.cookie = "cookie_consent=Patyod-Klima; max-age=" + (60 * 60 * 24 * 30);
-
+        saveConsent('accepted');
         setIsVisible(false);
-
-        const gaScript = document.getElementById('gtag-script');
-        if (gaScript && !gaScript.src) {
-            gaScript.src = gaScript.dataset.src;
-            gaScript.onload = () => {
-                if (globalThis.gtag) {
-                    globalThis.gtag('js', new Date());
-                    globalThis.gtag('config', 'G-8ME9DQ3SZK');
-                }
-            }
-        }
+        loadAnalytics();
     };
 
+    /** Saves the decision and hides the banner. Analytics stays off. */
     const handleReject = () => {
+        saveConsent('rejected');
         setIsVisible(false);
     };
 

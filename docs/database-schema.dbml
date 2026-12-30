@@ -82,7 +82,7 @@ Enum ad_template_type {
   on_sale_offer
 }
 
-table ad_templates {
+table marketing_templates {
   id uuid [primary key]
   category ad_template_type [not null]
   name varchar [not null]
@@ -93,7 +93,7 @@ table ad_templates {
 table generated_marketings {
   id uuid [primary key]
   user_id uuid [ref: > users.id]
-  template_id uuid [ref: > ad_templates.id]
+  template_id uuid [ref: > marketing_templates.id]
   headline varchar
   ac_unit_name varchar [not null]
   details text

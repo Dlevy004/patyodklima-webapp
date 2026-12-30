@@ -5,10 +5,10 @@ import PrivacyContent from './PrivacyContent';
 
 vi.mock('motion/react', () => {
     const motion = {
-        div: ({ children, variants, initial, animate, whileInView, viewport, transition, ...domProps }) => (
+        div: ({ children, variants: _variants, initial: _initial, animate: _animate, whileInView: _whileInView, viewport: _viewport, transition: _transition, ...domProps }) => (
             <div {...domProps}>{children}</div>
         ),
-        a: ({ children, variants, initial, animate, whileInView, viewport, transition, ...domProps }) => (
+        a: ({ children, variants: _variants, initial: _initial, animate: _animate, whileInView: _whileInView, viewport: _viewport, transition: _transition, ...domProps }) => (
             <a {...domProps}>{children}</a>
         ),
     };

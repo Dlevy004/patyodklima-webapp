@@ -1,4 +1,4 @@
-import { useId, useRef, useState, useEffect } from 'react';
+import { useId, useRef, useEffect } from 'react';
 
 import PropTypes from 'prop-types';
 import { CirclePlus } from 'lucide-react';
@@ -10,21 +10,23 @@ function FAQItem({ question, answer, isOpen, onToggle }) {
     const panelId = useId();
     const contentRef = useRef(null);
     const answerRef = useRef(null);
-    const [maxHeight, setMaxHeight] = useState('0px');
-
     useEffect(() => {
+        const content = contentRef.current;
+        const answer = answerRef.current;
+        if (!content || !answer) return undefined;
+
         if (!isOpen) {
-            setMaxHeight('0px');
+            content.style.maxHeight = '0px';
             return undefined;
         }
 
-        setMaxHeight(`${contentRef.current.scrollHeight}px`);
+        content.style.maxHeight = `${content.scrollHeight}px`;
 
         const observer = new ResizeObserver(() => {
-            setMaxHeight(`${contentRef.current.scrollHeight}px`);
+            content.style.maxHeight = `${content.scrollHeight}px`;
         });
 
-        observer.observe(answerRef.current);
+        observer.observe(answer);
 
         return () => observer.disconnect();
     }, [isOpen]);
@@ -51,7 +53,7 @@ function FAQItem({ question, answer, isOpen, onToggle }) {
                 ref={contentRef}
                 className='faq-answer-wrapper'
                 aria-hidden={!isOpen}
-                style={{ maxHeight }}
+                style={{ maxHeight: '0px' }}
             >
                 <p ref={answerRef} className='faq-answer'>{answer}</p>
             </div>
