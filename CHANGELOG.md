@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.7.0] - 2026-12-30
+
+### Fixed
+- Production crash "Unexpected token '<' ... is not valid JSON" caused by the prerender loader manifest and a stale service worker.
+- Google Analytics now loads on every visit after the cookies were accepted.
+- Social share image and business JSON-LD image URLs.
+
+### Changed
+- The service worker is limited to `/admin/` (`admin-sw.js`); the old public worker removes itself.
+- Hero image is served in four AVIF sizes.
+
+### Removed
+- Unused dependencies (`dotenv`, `nodemon`, `vite-imagetools`) and old `Ad*` names on the admin portal.
+
+---
+
 ## [2.6.2] - 2026-10-14
 
 ### Added
